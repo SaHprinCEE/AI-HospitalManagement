@@ -1,0 +1,448 @@
+
+================================================================================
+                       HOSPITAL MANAGEMENT SYSTEM
+                            Project Report
+                     Full Stack Web Application
+                              May 2026
+================================================================================
+
+
+
+TABLE OF CONTENTS
+-----------------
+1. Technology Stack & Build Process
+2. Introduction
+3. Objectives
+4. System Architecture
+5. Module Description
+6. Database Design
+7. API Endpoints
+8. Screenshots / UI Flow
+9. How to Run the Project
+10. Future Enhancements
+11. Conclusion
+
+
+
+================================================================================
+1. TECHNOLOGY STACK & BUILD PROCESS
+================================================================================
+
+This section covers all the technologies that were used to build this project
+and explains the overall development approach we followed.
+
+
+1.1 Technologies Used
+---------------------
+
+Layer        | Technology            | Version / Details
+-------------|-----------------------|-------------------------------------------
+Frontend     | React.js              | v19 (with JSX)
+Frontend     | Vite                  | v8 - used as the build tool and dev server
+Frontend     | React Router DOM      | v7 - for client-side routing
+Frontend     | Axios                 | v1.16 - for making HTTP requests to backend
+Frontend     | Lucide React          | v1.16 - icon library
+Frontend     | CSS (custom)          | Vanilla CSS with CSS variables, dark mode
+Backend      | Java                  | JDK 17
+Backend      | Spring Boot           | v3.2.4
+Backend      | Spring Security       | Token-based auth with JWT
+Backend      | Spring Data JPA       | ORM for database operations
+Backend      | Lombok                | Reduces boilerplate code in models
+Database     | H2 Database           | Embedded, file-based (./data/hospital_db)
+Auth         | JWT (jjwt)            | v0.11.5 - token generation & validation
+AI/Chat      | Google Gemini API     | Used for the AI chatbot feature
+Build Tool   | Maven                 | For backend dependency management
+Build Tool   | npm                   | For frontend dependency management
+
+
+1.2 How the Project Was Built
+-----------------------------
+
+We built this project in two separate parts - the frontend and the backend -
+and connected them through REST APIs. Here is a quick summary of how each
+part was developed:
+
+
+Backend Development:
+
+  - Started by setting up a Spring Boot project using Spring Initializr with
+    Web, JPA, Security, and H2 as the selected dependencies.
+
+  - Created entity classes (User, Doctor, Appointment, Bill, Prescription,
+    etc.) and mapped them to database tables using JPA annotations.
+
+  - Wrote repository interfaces by extending JpaRepository for each entity
+    so that we get basic CRUD operations without writing SQL.
+
+  - Built REST controllers (AuthController, AdminController,
+    AppointmentController, MedicalController, ChatController) to expose
+    endpoints for each feature.
+
+  - Implemented JWT-based authentication - when a user logs in, the server
+    generates a token. This token is sent with every subsequent request in
+    the Authorization header.
+
+  - Configured Spring Security to allow public access to login/register
+    endpoints and protect everything else.
+
+  - Added a DataSeeder class that runs on application startup to populate
+    the database with sample doctors and an admin account so the app is
+    ready to test immediately.
+
+  - Integrated the Google Gemini API in ChatService to provide AI-based
+    medical assistance to patients through the chat module.
+
+
+Frontend Development:
+
+  - Created the React project using Vite (npm create vite@latest) and
+    installed the required dependencies - react-router-dom, axios,
+    lucide-react.
+
+  - Set up routing in App.jsx with React Router. The app has routes for
+    login, register, and three dashboards (Patient, Doctor, Admin).
+
+  - Built individual page components - Login.jsx, Register.jsx,
+    PatientDashboard.jsx, DoctorDashboard.jsx, AdminDashboard.jsx,
+    and Chat.jsx.
+
+  - Created reusable components like AppointmentWizard (step-by-step
+    appointment booking), PatientBills, PatientPrescriptions,
+    PatientLabReports, and ViewRecords.
+
+  - Used Axios to make API calls to the Spring Boot backend. Stored the
+    JWT token in localStorage after login and attached it to all
+    subsequent requests.
+
+  - Implemented a dark/light theme toggle using CSS variables and
+    localStorage to save the user preference.
+
+  - All styling was done using custom CSS with modern design patterns -
+    gradients, card layouts, responsive grids, and subtle animations.
+
+
+Integration:
+
+  - The frontend runs on port 5173 (Vite dev server) and the backend
+    runs on port 8080.
+
+  - CORS is configured on the backend side (in SecurityConfig) to allow
+    requests from the frontend origin.
+
+  - All data exchange between frontend and backend happens via JSON
+    over HTTP.
+
+
+
+================================================================================
+2. INTRODUCTION
+================================================================================
+
+The Hospital Management System is a web-based application designed to
+streamline the day-to-day operations of a hospital. It provides separate
+dashboards for patients, doctors, and administrators, allowing each user
+to access features relevant to their role. The system handles everything
+from appointment booking and prescription management to billing and lab
+reports. It also includes an AI-powered chatbot that patients can use to
+get basic medical guidance.
+
+The main motivation behind building this project was to create a practical,
+working application that demonstrates how a modern full-stack system is put
+together - with proper authentication, role-based access, and a clean user
+interface.
+
+
+
+================================================================================
+3. OBJECTIVES
+================================================================================
+
+  - Build a role-based system where patients, doctors, and admins each have
+    their own dashboard and set of features.
+
+  - Allow patients to book appointments online by selecting a department
+    and available doctor.
+
+  - Give doctors the ability to view their appointments, write prescriptions,
+    create lab reports, and manage patient medical records.
+
+  - Provide an admin panel to manage all users, doctors, appointments, and
+    billing in one place.
+
+  - Implement secure login and registration using JWT tokens.
+
+  - Integrate an AI chatbot (using Google Gemini) to assist patients with
+    general health queries.
+
+  - Keep the UI clean, modern, and responsive so it works well on both
+    desktop and mobile screens.
+
+
+
+================================================================================
+4. SYSTEM ARCHITECTURE
+================================================================================
+
+The project follows a standard client-server architecture. The frontend
+(React) acts as the client and communicates with the backend (Spring Boot)
+through REST API calls. The backend handles business logic, authentication,
+and database operations.
+
+Architecture Overview:
+
+  [React Frontend]  <-->  [Spring Boot Backend]  <-->  [H2 Database]
+        |                         |
+  User Interface            REST APIs + JWT Auth
+  (Vite Dev Server)         (Port 8080)
+  (Port 5173)
+
+
+Key architectural points:
+
+  - Separation of Concerns - Frontend handles only the UI and user
+    interactions. Backend handles all data processing and security.
+
+  - Stateless Authentication - JWT tokens are used, so the server does
+    not need to maintain session state.
+
+  - Layered Backend - The backend follows the Controller -> Service ->
+    Repository pattern, keeping the code organized and maintainable.
+
+  - Embedded Database - H2 is used as a file-based database, so there
+    is no need to install a separate database server for development
+    or demo purposes.
+
+
+
+================================================================================
+5. MODULE DESCRIPTION
+================================================================================
+
+
+5.1 Authentication Module
+-------------------------
+  - User registration with name, email, password, phone number, and role
+    selection (Patient or Doctor).
+  - Login with email and password. On successful login, a JWT token is
+    returned and stored on the client side.
+  - All protected routes require the token in the request header.
+
+
+5.2 Patient Module
+------------------
+  - Dashboard showing upcoming appointments and quick access to all
+    patient features.
+  - Appointment booking wizard - patient selects department, then picks
+    an available doctor, then chooses a date and time slot.
+  - View prescriptions, lab reports, and billing history.
+  - AI Chat - patients can chat with the Gemini-powered bot for general
+    health questions.
+
+
+5.3 Doctor Module
+-----------------
+  - Dashboard with overview of today's appointments and patient list.
+  - View and manage appointments (update status, add notes).
+  - Write prescriptions for patients after consultation.
+  - Create and upload lab reports.
+  - View and update patient medical records.
+
+
+5.4 Admin Module
+----------------
+  - Full dashboard with statistics - total patients, doctors, appointments,
+    and revenue.
+  - Manage users - view all registered users, filter by role.
+  - Manage doctors - view doctor list with their specializations and
+    schedules.
+  - Manage appointments - view and update appointment details.
+  - Manage billing - create, view, and update bills for patients.
+
+
+5.5 AI Chatbot Module
+---------------------
+  - Integrated within the patient dashboard.
+  - Uses the Google Gemini API to generate responses to patient queries.
+  - Chat history is persisted in the database for each patient.
+
+
+
+================================================================================
+6. DATABASE DESIGN
+================================================================================
+
+The application uses H2 (embedded file-based database) with JPA/Hibernate
+for ORM. Tables are auto-created based on the entity classes. Below are the
+main tables:
+
+Table Name       | Key Fields                                        | Purpose
+-----------------|---------------------------------------------------|---------------------------
+users            | id, name, email, password, role, phone             | All registered users
+doctors          | id, user_id, specialization, department, schedule  | Doctor-specific details
+appointments     | id, patient_id, doctor_id, date, time_slot, status | Booked appointments
+prescriptions    | id, patient_id, doctor_id, medication, dosage, date| Prescriptions by doctors
+lab_reports      | id, patient_id, doctor_id, test_name, result, date | Lab test reports
+bills            | id, patient_id, amount, description, status, date  | Billing records
+medical_records  | id, patient_id, doctor_id, diagnosis, treatment    | Patient medical history
+chat_messages    | id, patient_id, message, response, timestamp       | AI chat conversation logs
+
+
+
+================================================================================
+7. API ENDPOINTS
+================================================================================
+
+Below are the main REST API endpoints exposed by the backend:
+
+
+Authentication
+--------------
+Method  | Endpoint               | Description
+--------|------------------------|---------------------------
+POST    | /api/auth/register     | Register a new user
+POST    | /api/auth/login        | Login and get JWT token
+
+
+Appointments
+------------
+Method  | Endpoint                        | Description
+--------|---------------------------------|---------------------------
+GET     | /api/appointments/my            | Get appointments for logged-in user
+POST    | /api/appointments/book          | Book a new appointment
+PUT     | /api/appointments/{id}/status   | Update appointment status
+
+
+Medical Records & Prescriptions
+-------------------------------
+Method  | Endpoint                              | Description
+--------|---------------------------------------|-------------------------------
+GET     | /api/medical/records/{patientId}      | Get medical records for a patient
+POST    | /api/medical/records                  | Create a new medical record
+GET     | /api/medical/prescriptions/{patientId}| Get prescriptions for a patient
+POST    | /api/medical/prescriptions            | Create a new prescription
+GET     | /api/medical/lab-reports/{patientId}   | Get lab reports for a patient
+POST    | /api/medical/lab-reports              | Create a new lab report
+
+
+Admin
+-----
+Method  | Endpoint              | Description
+--------|-----------------------|---------------------------
+GET     | /api/admin/users      | Get all users
+GET     | /api/admin/doctors    | Get all doctors
+GET     | /api/admin/stats      | Get dashboard statistics
+POST    | /api/admin/bills      | Create a bill
+GET     | /api/admin/bills      | Get all bills
+
+
+AI Chat
+-------
+Method  | Endpoint              | Description
+--------|-----------------------|---------------------------
+POST    | /api/chat/send        | Send message to AI chatbot
+GET     | /api/chat/history     | Get chat history for the user
+
+
+
+================================================================================
+8. SCREENSHOTS / UI FLOW
+================================================================================
+
+(Paste screenshots here during final submission. Below is the list of screens
+available in the application.)
+
+  - Login Page - email and password form with role-based redirect.
+  - Registration Page - form with fields for name, email, password, phone,
+    and role.
+  - Patient Dashboard - shows upcoming appointments, quick links to book
+    appointment, view prescriptions, bills, and chat.
+  - Appointment Booking Wizard - step-by-step flow: select department ->
+    select doctor -> pick date and time.
+  - Doctor Dashboard - shows today's schedule, patient list, options to
+    write prescriptions and lab reports.
+  - Admin Dashboard - statistics cards at top, tabs to manage users,
+    doctors, appointments, and bills.
+  - AI Chat Page - chat interface with message input and real-time AI
+    responses.
+
+
+
+================================================================================
+9. HOW TO RUN THE PROJECT
+================================================================================
+
+Prerequisites:
+  - Java JDK 17 or above installed.
+  - Node.js (v18 or above) and npm installed.
+  - Maven installed (or use the included mvnw wrapper).
+
+
+Step 1: Run the Backend
+
+  cd backend
+  mvnw.cmd spring-boot:run
+
+  The backend will start on http://localhost:8080.
+
+
+Step 2: Run the Frontend
+
+  cd frontend
+  npm install
+  npm run dev
+
+  The frontend will start on http://localhost:5173.
+  Open this URL in the browser.
+
+
+Default Credentials:
+
+Role     | Email                | Password
+---------|----------------------|-----------
+Admin    | admin@hospital.com   | admin123
+Patient  | (Register new)       | -
+Doctor   | (Register new)       | -
+
+
+
+================================================================================
+10. FUTURE ENHANCEMENTS
+================================================================================
+
+  - Migrate from H2 to MySQL or PostgreSQL for production use.
+  - Add email notifications for appointment confirmations and reminders.
+  - Implement a payment gateway for online bill payments.
+  - Add report generation - downloadable PDF for prescriptions, bills,
+    and lab reports.
+  - Implement real-time notifications using WebSockets.
+  - Add a pharmacy module to track medicine inventory.
+  - Deploy the application on AWS or any cloud platform.
+
+
+
+================================================================================
+11. CONCLUSION
+================================================================================
+
+This Hospital Management System demonstrates how a complete full-stack
+application can be built using React for the frontend and Spring Boot for
+the backend. The project covers all the core aspects of hospital operations
+- appointment scheduling, medical records, prescriptions, billing, and even
+an AI chatbot for patient assistance.
+
+The use of JWT-based authentication ensures that the application is secure,
+and the role-based access control makes sure that each user type only sees
+what is relevant to them. The H2 embedded database keeps things simple for
+development and testing, but the architecture is flexible enough to switch
+to a production database like MySQL with minimal changes.
+
+Overall, the project gave us hands-on experience with building REST APIs,
+working with React components and routing, implementing authentication,
+and integrating third-party APIs like Google Gemini. It was a good learning
+experience and the application is functional enough to be extended further
+for real-world use.
+
+
+================================================================================
+                          -- End of Report --
+================================================================================

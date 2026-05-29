@@ -1,0 +1,24 @@
+2026-05-17 21:26:16.569672+05:30 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "NOTES CHARACTER VARYING(255)": "U&'Rest for 3\\20135 days\\000a\\000aAvoid strenuous physical activity or heavy lif... (276)"; SQL statement:
+insert into medical_records (appointment_id,diagnosis,doctor_id,notes,patient_id,visit_date,id) values (?,?,?,?,?,?,default) [22001-224]
+2026-05-17 21:52:53.627938+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "NOTES CHARACTER VARYING(255)": "U&'Rest for 3\\20135 days\\000a\\000aAvoid strenuous physical activity or heavy lif... (276)"; SQL statement:
+insert into medical_records (appointment_id,diagnosis,doctor_id,notes,patient_id,visit_date,id) values (?,?,?,?,?,?,default) [22001-224]
+2026-05-17 22:00:22.162012+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "NOTES CHARACTER VARYING(255)": "U&'Rest for 3\\20135 days\\000a\\000aAvoid strenuous physical activity or heavy lif... (276)"; SQL statement:
+insert into medical_records (appointment_id,diagnosis,doctor_id,notes,patient_id,visit_date,id) values (?,?,?,?,?,?,default) [22001-224]
+2026-05-18 11:40:37.931490+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "MESSAGE CHARACTER VARYING(255)": "U&'Sure! I can help you book an appointment. \\+01f3e5 Please choose one of our a... (3684)"; SQL statement:
+insert into chat_messages (created_at,message,role,session_id,user_id,id) values (?,?,?,?,?,default) [22001-224]
+2026-05-18 11:41:34.069728+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "MESSAGE CHARACTER VARYING(255)": "U&'I couldn''t match that doctor. Please enter a valid number or name from the l... (3645)"; SQL statement:
+insert into chat_messages (created_at,message,role,session_id,user_id,id) values (?,?,?,?,?,default) [22001-224]
+2026-05-18 11:42:17.965037+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "MESSAGE CHARACTER VARYING(255)": "U&'I couldn''t match that doctor. Please enter a valid number or name from the l... (3645)"; SQL statement:
+insert into chat_messages (created_at,message,role,session_id,user_id,id) values (?,?,?,?,?,default) [22001-224]
+2026-05-18 11:44:12.251580+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "MESSAGE CHARACTER VARYING(255)": "U&'Sure! I can help you book an appointment. \\+01f3e5 Please choose one of our a... (3684)"; SQL statement:
+insert into chat_messages (created_at,message,role,session_id,user_id,id) values (?,?,?,?,?,default) [22001-224]
+2026-05-18 11:48:48.440887+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "MESSAGE CHARACTER VARYING(255)": "U&'I couldn''t match that doctor. Please enter a valid number or name from the l... (3645)"; SQL statement:
+insert into chat_messages (created_at,message,role,session_id,user_id,id) values (?,?,?,?,?,default) [22001-224]
