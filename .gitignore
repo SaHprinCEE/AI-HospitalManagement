@@ -1,3 +1,6 @@
+# Ignore markdown files
+*.md
+
 # Logs
 *.log
 boot_log*.txt
