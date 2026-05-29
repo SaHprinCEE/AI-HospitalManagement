@@ -1,5 +1,6 @@
 # Ignore markdown files
 *.md
+!/README.md
 
 # Logs
 *.log
